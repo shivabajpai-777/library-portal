@@ -1,69 +1,157 @@
-import Image from "next/image";
+﻿"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useTheme } from "@/lib/useTheme";
+
+export default function HomePage() {
+  const { dark, toggleTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setMounted(true));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  const isDark = mounted ? dark : true;
+
+  const pageBg = isDark ? "#000000" : "#fafafa";
+  const surfaceBg = isDark ? "#0a0a0a" : "#ffffff";
+  const borderCol = isDark ? "#262626" : "#e5e5e5";
+  const textCol = isDark ? "#ffffff" : "#000000";
+  const mutedText = isDark ? "#a3a3a3" : "#525252";
+  const primaryBtnBg = isDark ? "#ffffff" : "#000000";
+  const primaryBtnText = isDark ? "#000000" : "#ffffff";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main style={{ minHeight: "100vh", backgroundColor: pageBg, color: textCol }}>
+      <header
+        style={{
+          backgroundColor: surfaceBg,
+          borderBottom: `1px solid ${borderCol}`,
+          padding: "16px 24px",
+        }}
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <Link href="/" style={{ fontSize: "20px", fontWeight: 700, color: textCol }}>
+            Library Portal
+          </Link>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              style={{
+                padding: "8px 14px",
+                borderRadius: "8px",
+                border: `1px solid ${isDark ? "#525252" : "#d4d4d4"}`,
+                backgroundColor: isDark ? "#171717" : "#f5f5f5",
+                color: textCol,
+                fontWeight: 700,
+                fontSize: "12px",
+                cursor: "pointer",
+              }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              {isDark ? "Light Mode" : "Dark Mode"}
+            </button>
+            <Link
+              href="/login"
+              style={{
+                padding: "8px 16px",
+                borderRadius: "8px",
+                backgroundColor: primaryBtnBg,
+                color: primaryBtnText,
+                fontWeight: 600,
+                fontSize: "14px",
+              }}
             >
-              Learning
-            </a>{" "}
-            center.
+              Student Login
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <section className="mx-auto max-w-6xl px-6 py-16 text-center">
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+          Dedicated Study Hall & Seat Reservation
+        </h1>
+        <p style={{ color: mutedText }} className="mx-auto mt-4 max-w-2xl text-base">
+          Reserve your preferred study cubicle from our live 90-seat hall floor
+          map, choose your shift, and focus in a quiet, well-lit reading room.
+        </p>
+        <div className="mt-8 flex justify-center gap-4">
+          <Link
+            href="/dashboard"
+            style={{
+              padding: "12px 24px",
+              borderRadius: "12px",
+              backgroundColor: primaryBtnBg,
+              color: primaryBtnText,
+              fontWeight: 600,
+              fontSize: "14px",
+            }}
+          >
+            View 90-Seat Hall Map
+          </Link>
+          <Link
+            href="/login"
+            style={{
+              padding: "12px 24px",
+              borderRadius: "12px",
+              border: `1px solid ${isDark ? "#404040" : "#d4d4d4"}`,
+              backgroundColor: surfaceBg,
+              color: textCol,
+              fontWeight: 600,
+              fontSize: "14px",
+            }}
+          >
+            Sign In / Register
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl font-bold">Our Facilities</h2>
+          <p style={{ color: mutedText }} className="mt-2 text-sm">
+            Everything you need for a focused and comfortable study session.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="grid gap-6 md:grid-cols-3">
+          <div
+            style={{ backgroundColor: surfaceBg, border: `1px solid ${borderCol}` }}
+            className="rounded-2xl p-6 shadow-sm"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <h3 className="text-lg font-bold">Live 90-Seat Floor Map</h3>
+            <p style={{ color: mutedText }} className="mt-2 text-sm">
+              Browse 50 wall seats and 40 central study block cubicles, zoom
+              into any section, and reserve open seats instantly.
+            </p>
+          </div>
+
+          <div
+            style={{ backgroundColor: surfaceBg, border: `1px solid ${borderCol}` }}
+            className="rounded-2xl p-6 shadow-sm"
           >
-            Documentation
-          </a>
+            <h3 className="text-lg font-bold">Comfortable Seating</h3>
+            <p style={{ color: mutedText }} className="mt-2 text-sm">
+              Individual partitioned study cubicles with cushioned chairs
+              designed for long, distraction-free study hours.
+            </p>
+          </div>
+
+          <div
+            style={{ backgroundColor: surfaceBg, border: `1px solid ${borderCol}` }}
+            className="rounded-2xl p-6 shadow-sm"
+          >
+            <h3 className="text-lg font-bold">Quiet Study Environment</h3>
+            <p style={{ color: mutedText }} className="mt-2 text-sm">
+              A peaceful, disciplined reading hall with flexible morning,
+              evening, night, and full-day shift options.
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
